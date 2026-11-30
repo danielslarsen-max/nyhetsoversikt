@@ -1,4 +1,3 @@
-python
 #!/usr/bin/env python3
 """Nyhetsoversikt: henter RSS fra norske aviser, grupperer like saker og rangerer dem.
 Kjør:  python3 nyhetsoversikt.py   -> lager nyheter.html og åpner den i nettleseren.
