@@ -25,7 +25,7 @@ FEEDS = {
     "Fædrelandsvennen": "https://www.fvn.no/rss",
 }
 MAX_SAKER = 1000 # antall saker i listen
-BILDER_PÅ_TOPP = 20      # bare de viktigste sakene får bilde
+BILDER_PÅ_TOPP = 1000      # bare de viktigste sakene får bilde
 LIKHET = 0.34           # hvor like overskrifter må være for å regnes som samme sak
 STOPP = set("og i på av til for med som er det en et den de har ble blir fra om at ikke var etter over under mot men også kan skal vil han hun seg sin sitt".split())
 
