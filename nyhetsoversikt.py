@@ -24,8 +24,8 @@ FEEDS = {
     "Aftenbladet": "https://www.aftenbladet.no/rss",
     "Fædrelandsvennen": "https://www.fvn.no/rss",
 }
-MAX_SAKER = 1000 # antall saker i listen
-BILDER_PÅ_TOPP = 1000      # bare de viktigste sakene får bilde
+MAX_SAKER = 1000        # antall saker i listen
+BILDER_PÅ_TOPP = 1000    # antall saker som får bilde (hvis avisen oppgir et)
 LIKHET = 0.34           # hvor like overskrifter må være for å regnes som samme sak
 STOPP = set("og i på av til for med som er det en et den de har ble blir fra om at ikke var etter over under mot men også kan skal vil han hun seg sin sitt".split())
 
@@ -95,7 +95,7 @@ def main():
     for n, g in enumerate(grupper[:MAX_SAKER]):
         a = g["art"][0]
         bilde = next((x["bilde"] for x in g["art"] if x["bilde"]), "") if n < BILDER_PÅ_TOPP else ""
-      img = f'<img src="{html.escape(bilde)}" alt="" loading="lazy">' if bilde else ""
+        img = f'<img src="{html.escape(bilde)}" alt="" loading="lazy">' if bilde else ""
         kl = " ".join(f'<a class="k" href="{html.escape(x["lenke"])}">{html.escape(x["kilde"])}</a>' for x in g["art"])
         kl_t = f'{g["nyest"].astimezone().strftime("%H:%M")} · ' if g["nyest"] else ""
         rader.append(f'<li>{img}<div><a class="t" href="{html.escape(a["lenke"])}">{html.escape(a["tittel"])}</a>'
